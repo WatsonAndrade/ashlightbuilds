@@ -1,134 +1,92 @@
 :root {
   --ink: #030405;
   --cream: #fdeed3;
-  --copper: #c08a55;
+  --copper: #c9925c;
+  --muted: #b5ab9b;
 }
 
 * { box-sizing: border-box; margin: 0; }
 
 body {
+  position: relative;
+  display: flex;
   min-height: 100svh;
-  overflow-x: hidden;
   background: var(--ink);
   color: var(--cream);
-}
-
-.soon,
-.genre {
   font-family: Manrope, sans-serif;
+}
+
+/* Text-free part of the artwork, faded into the background behind the copy. */
+.art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 50%;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 50%;
+  padding: 24px 0 24px 6vw;
+}
+
+.kind {
+  color: var(--copper);
+  font-size: clamp(13px, 1.3vw, 22px);
   font-weight: 700;
-  text-transform: uppercase;
 }
 
-.soon { color: var(--cream); }
-
-/* Landscape: the artwork already contains the logo and copy, so the HTML copy
-   stays available only to screen readers and search engines. */
-@media (min-aspect-ratio: 4/5) {
-  body { overflow: hidden; }
-
-  .stage {
-    position: relative;
-    height: 100svh;
-    aspect-ratio: 16 / 9;
-  }
-
-  .art { display: block; width: 100%; height: 100%; }
-
-  .copy {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  /* Centered on the same axis as the text inside the artwork (391px of 1920px). */
-  .soon {
-    position: absolute;
-    top: 81.5%;
-    left: 20.4%;
-    transform: translateX(-50%);
-    padding: 0.85em 1.5em 0.85em 1.75em;
-    border: 1px solid var(--copper);
-    font-size: max(11px, 2.2svh);
-    letter-spacing: 0.25em;
-    white-space: nowrap;
-  }
+h1 {
+  margin: 0.05em 0 0.15em;
+  font: 600 min(9vw, 17svh) / 1 "Cormorant Garamond", serif;
 }
 
-/* Wider than the artwork: center it and fade its edges into the background. */
-@media (min-aspect-ratio: 16/9) {
-  .stage { margin-inline: auto; }
-
-  .art { mask-image: linear-gradient(90deg, transparent, #000 4%, #000 88%, transparent); }
+.tagline {
+  max-width: 24ch;
+  font: italic 500 clamp(1.2rem, min(2.3vw, 5svh), 2.8rem) / 1.2 "Cormorant Garamond", serif;
 }
 
-/* Exactly 16:9 screens show the artwork edge to edge, with nothing to fade into. */
-@media (min-aspect-ratio: 16/9) and (max-aspect-ratio: 185/100) {
-  .stage { width: 100vw; height: auto; }
-
-  .art { mask-image: none; }
+.soon {
+  margin: min(5svh, 48px) 0;
+  padding: 0.75em 1.4em;
+  border: 1px solid var(--copper);
+  font-size: clamp(13px, 1.2vw, 20px);
+  font-weight: 700;
 }
 
-/* Portrait: text-free crop of the artwork on top, live text below. */
-@media (max-aspect-ratio: 4/5) {
-  .stage {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-  }
+.disclaimer {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 500;
+  line-height: 1.5;
+}
 
+@media (max-aspect-ratio: 1/1) {
   .art {
-    display: block;
     width: 100%;
-    height: 46svh;
-    object-fit: cover;
-    object-position: 20% 60%;
-    mask-image: linear-gradient(#000 60%, transparent);
+    height: 50svh;
+    object-position: 0 60%;
+    mask-image: linear-gradient(#000 55%, transparent);
   }
 
-  .content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+  main {
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    padding: 0 24px max(32px, env(safe-area-inset-bottom));
-    margin-top: -5svh;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 40svh 24px max(28px, env(safe-area-inset-bottom));
     text-align: center;
   }
 
-  .logo {
-    width: min(42vw, 22svh);
-    height: auto;
-    mix-blend-mode: screen;
-  }
+  h1 { font-size: min(19vw, 12svh); }
 
-  .genre {
-    margin-top: 16px;
-    color: var(--copper);
-    font-size: clamp(11px, 3vw, 18px);
-    letter-spacing: 0.14em;
-  }
-
-  h1 {
-    margin: 10px auto 12px;
-    font: 600 min(12.5vw, 7.5svh) / 0.98 "Cormorant Garamond", serif;
-    text-transform: uppercase;
-  }
-
-  .tagline {
-    max-width: 20ch;
-    margin-inline: auto;
-    font: italic 500 clamp(1.25rem, 5.6vw, 2.4rem) / 1.2 "Cormorant Garamond", serif;
-  }
-
-  .soon {
-    padding: 0.9em 1.5em 0.9em 1.75em;
-    border: 1px solid var(--copper);
-    font-size: clamp(12px, 3.4vw, 18px);
-    letter-spacing: 0.25em;
-  }
+  .tagline { font-size: clamp(1.25rem, 4vw, 2.2rem); }
 }
