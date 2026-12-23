@@ -70,6 +70,18 @@ h1 {
   line-height: 1.5;
 }
 
+.disclaimer a {
+  display: block;
+  width: fit-content;
+  padding: 8px 0;
+  color: var(--cream);
+  text-underline-offset: 0.25em;
+}
+
+.disclaimer a:hover { color: var(--copper); }
+
+.disclaimer a:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+
 @media (max-aspect-ratio: 1/1) {
   .art {
     width: 100%;
@@ -89,4 +101,6 @@ h1 {
   h1 { font-size: min(19vw, 12svh); }
 
   .tagline { font-size: clamp(1.25rem, 4vw, 2.2rem); }
+
+  .disclaimer a { margin-inline: auto; }
 }
