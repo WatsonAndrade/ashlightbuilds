@@ -125,6 +125,50 @@ h2 {
   border: 0;
 }
 
+.qa {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px 56px;
+  align-items: start;
+}
+
+/* Stays in view so a chosen answer plays next to its text. */
+.player {
+  position: sticky;
+  top: 24px;
+}
+
+.answers {
+  padding: 0;
+  list-style: none;
+}
+
+.answers li {
+  padding: 28px 0;
+  border-top: 1px solid rgb(201 146 92 / 35%);
+}
+
+.answers li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+h3 {
+  font: 600 clamp(1.6rem, 2.4vw, 2.1rem) / 1.15 "Cormorant Garamond", serif;
+  text-wrap: balance;
+}
+
+.answers p { margin: 12px 0 8px; }
+
+.answers a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--copper);
+  font-weight: 700;
+}
+
+.answers a:hover { color: var(--cream); }
+
 .facts dl { margin-top: 32px; }
 
 .facts dl div {
@@ -183,6 +227,19 @@ dd {
   .disclaimer a { margin-inline: auto; }
 }
 
+@media (max-width: 800px) {
+  .qa { grid-template-columns: 1fr; }
+
+  .player {
+    top: 0;
+    z-index: 1;
+    margin-inline: -24px;
+    background: var(--ink);
+  }
+
+  .answers li:first-child { padding-top: 8px; }
+}
+
 @media (max-width: 600px) {
   .facts dl div { grid-template-columns: 1fr; }
 }
@@ -202,8 +259,9 @@ dd {
   /* Browsers without scroll-driven animations show the sections as they are. */
   @supports (animation-timeline: view()) {
     h2,
-    .video p,
-    .video iframe,
+    .video > p,
+    .video > iframe,
+    .answers li,
     .facts dl div,
     .follow li {
       animation: rise linear both;
@@ -211,7 +269,7 @@ dd {
       animation-range: entry 0% entry 100%;
     }
 
-    .video iframe { animation-range: entry 0% entry 50%; }
+    .video > iframe { animation-range: entry 0% entry 50%; }
   }
 }
 
