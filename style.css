@@ -90,7 +90,8 @@ a {
 
 a:hover { color: var(--copper); }
 
-a:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 
 .disclaimer a {
   display: block;
@@ -169,6 +170,62 @@ h3 {
 
 .answers a:hover { color: var(--cream); }
 
+/* answers.js pins the block and opens one answer at a time while scrolling. */
+/* Otherwise the browser shifts the scroll when an answer opens, skipping others. */
+.pinned { overflow-anchor: none; }
+
+.pinned .qa {
+  position: sticky;
+  top: 12svh;
+}
+
+.pinned .player { position: static; }
+
+.pinned .answers li {
+  padding: 0;
+  animation: none;
+}
+
+.pinned h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+
+.pinned button {
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.pinned button:hover,
+.pinned .open button { color: var(--cream); }
+
+.pinned .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease, visibility 260ms;
+}
+
+.pinned .answer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pinned .open .answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.pinned .answers p { margin: 0 0 4px; }
+
+.pinned .answers a { margin-bottom: 8px; }
+
 .facts dl { margin-top: 32px; }
 
 .facts dl div {
@@ -238,6 +295,11 @@ dd {
   }
 
   .answers li:first-child { padding-top: 8px; }
+
+  .pinned .qa {
+    top: 0;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -261,7 +323,7 @@ dd {
     h2,
     .video > p,
     .video > iframe,
-    .answers li,
+    .qa-track:not(.pinned) .answers li,
     .facts dl div,
     .follow li {
       animation: rise linear both;
