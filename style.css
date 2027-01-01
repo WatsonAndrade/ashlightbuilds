@@ -100,6 +100,8 @@ button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 }
 
 .video,
+.story,
+.arsenal,
 .facts,
 .follow {
   max-width: 1200px;
@@ -226,6 +228,46 @@ h3 {
 
 .pinned .answers a { margin-bottom: 8px; }
 
+.story {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px 56px;
+}
+
+.prose p {
+  max-width: 60ch;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.story .prose > p:first-child,
+.story .prose > p:last-of-type,
+.arsenal .prose p { color: var(--muted); }
+
+.prose a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--copper);
+  font-weight: 700;
+}
+
+.prose a:hover { color: var(--cream); }
+
+.arsenal ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arsenal li {
+  padding: 20px 0;
+  border-top: 1px solid rgb(201 146 92 / 35%);
+  font: italic 500 clamp(1.6rem, 3vw, 2.6rem) / 1.15 "Cormorant Garamond", serif;
+}
+
 .facts dl { margin-top: 32px; }
 
 .facts dl div {
@@ -294,6 +336,8 @@ dd {
     background: var(--ink);
   }
 
+  .story { grid-template-columns: 1fr; }
+
   .answers li:first-child { padding-top: 8px; }
 
   .pinned .qa {
@@ -303,7 +347,8 @@ dd {
 }
 
 @media (max-width: 600px) {
-  .facts dl div { grid-template-columns: 1fr; }
+  .facts dl div,
+  .arsenal ul { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -324,6 +369,8 @@ dd {
     .video > p,
     .video > iframe,
     .qa-track:not(.pinned) .answers li,
+    .prose > *,
+    .arsenal li,
     .facts dl div,
     .follow li {
       animation: rise linear both;
